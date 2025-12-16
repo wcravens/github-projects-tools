@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { parseProjectUrl, parseProjectOptions, fetchProject } from '../../src/github/project.js';
+import { parseProjectUrl, parseProjectOptions, fetchProject, fetchProjectItems } from '../../src/github/project.js';
 import * as client from '../../src/github/client.js';
 
 vi.mock('../../src/github/client.js', () => ({
@@ -169,5 +169,209 @@ describe('fetchProject', () => {
 
     expect(() => fetchProject({ type: 'org', owner: 'myorg', number: 999 }))
       .toThrow("Project not found or you don't have access");
+  });
+});
+
+describe('fetchProjectItems', () => {
+  it('fetches project items', () => {
+    client.graphql.mockReturnValue({
+      data: {
+        node: {
+          items: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            nodes: [
+              {
+                id: 'PVTI_123',
+                updatedAt: '2024-12-15T10:00:00Z',
+                content: {
+                  title: 'Fix bug',
+                  number: 42,
+                  url: 'https://github.com/myorg/repo/issues/42',
+                  state: 'OPEN'
+                },
+                fieldValues: {
+                  nodes: [
+                    {
+                      name: 'In Progress',
+                      field: { name: 'Status' }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    });
+
+    const result = fetchProjectItems('PVT_123');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual({
+      id: 'PVTI_123',
+      updatedAt: '2024-12-15T10:00:00Z',
+      content: {
+        title: 'Fix bug',
+        number: 42,
+        url: 'https://github.com/myorg/repo/issues/42',
+        state: 'OPEN'
+      },
+      fieldValues: { Status: 'In Progress' }
+    });
+  });
+
+  it('filters items by since date', () => {
+    client.graphql.mockReturnValue({
+      data: {
+        node: {
+          items: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            nodes: [
+              {
+                id: 'PVTI_1',
+                updatedAt: '2024-12-10T10:00:00Z',
+                content: { title: 'Old item' },
+                fieldValues: { nodes: [] }
+              },
+              {
+                id: 'PVTI_2',
+                updatedAt: '2024-12-15T10:00:00Z',
+                content: { title: 'New item' },
+                fieldValues: { nodes: [] }
+              }
+            ]
+          }
+        }
+      }
+    });
+
+    const result = fetchProjectItems('PVT_123', { since: '2024-12-12T00:00:00Z' });
+    expect(result).toHaveLength(1);
+    expect(result[0].content.title).toBe('New item');
+  });
+
+  it('filters items by until date', () => {
+    client.graphql.mockReturnValue({
+      data: {
+        node: {
+          items: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            nodes: [
+              {
+                id: 'PVTI_1',
+                updatedAt: '2024-12-10T10:00:00Z',
+                content: { title: 'Old item' },
+                fieldValues: { nodes: [] }
+              },
+              {
+                id: 'PVTI_2',
+                updatedAt: '2024-12-15T10:00:00Z',
+                content: { title: 'New item' },
+                fieldValues: { nodes: [] }
+              }
+            ]
+          }
+        }
+      }
+    });
+
+    const result = fetchProjectItems('PVT_123', { until: '2024-12-12T00:00:00Z' });
+    expect(result).toHaveLength(1);
+    expect(result[0].content.title).toBe('Old item');
+  });
+
+  it('handles pagination', () => {
+    client.graphql
+      .mockReturnValueOnce({
+        data: {
+          node: {
+            items: {
+              pageInfo: { hasNextPage: true, endCursor: 'cursor1' },
+              nodes: [
+                {
+                  id: 'PVTI_1',
+                  updatedAt: '2024-12-15T10:00:00Z',
+                  content: { title: 'Item 1' },
+                  fieldValues: { nodes: [] }
+                }
+              ]
+            }
+          }
+        }
+      })
+      .mockReturnValueOnce({
+        data: {
+          node: {
+            items: {
+              pageInfo: { hasNextPage: false, endCursor: null },
+              nodes: [
+                {
+                  id: 'PVTI_2',
+                  updatedAt: '2024-12-15T10:00:00Z',
+                  content: { title: 'Item 2' },
+                  fieldValues: { nodes: [] }
+                }
+              ]
+            }
+          }
+        }
+      });
+
+    const result = fetchProjectItems('PVT_123');
+    expect(result).toHaveLength(2);
+    expect(result[0].content.title).toBe('Item 1');
+    expect(result[1].content.title).toBe('Item 2');
+  });
+
+  it('normalizes different field value types', () => {
+    client.graphql.mockReturnValue({
+      data: {
+        node: {
+          items: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            nodes: [
+              {
+                id: 'PVTI_1',
+                updatedAt: '2024-12-15T10:00:00Z',
+                content: { title: 'Item' },
+                fieldValues: {
+                  nodes: [
+                    { text: 'Some text', field: { name: 'Notes' } },
+                    { number: 5, field: { name: 'Priority' } },
+                    { date: '2024-12-20', field: { name: 'Due Date' } },
+                    { name: 'Done', field: { name: 'Status' } },
+                    { title: 'Sprint 1', field: { name: 'Iteration' } }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    });
+
+    const result = fetchProjectItems('PVT_123');
+    expect(result[0].fieldValues).toEqual({
+      Notes: 'Some text',
+      Priority: 5,
+      'Due Date': '2024-12-20',
+      Status: 'Done',
+      Iteration: 'Sprint 1'
+    });
+  });
+
+  it('returns empty array when no items', () => {
+    client.graphql.mockReturnValue({
+      data: {
+        node: {
+          items: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            nodes: []
+          }
+        }
+      }
+    });
+
+    const result = fetchProjectItems('PVT_123');
+    expect(result).toEqual([]);
   });
 });
