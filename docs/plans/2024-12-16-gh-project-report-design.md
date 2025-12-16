@@ -232,11 +232,11 @@ Complete each phase before moving to the next.
 - [x] Handle linked issue/PR content
 
 ### Phase 4: Audit Log Integration
-- [ ] Implement REST API call to org audit log
-- [ ] Filter by project-related events
-- [ ] Filter by date range
-- [ ] Handle permission errors gracefully (skip if no access)
-- [ ] Normalize audit events to internal activity format
+- [x] Implement REST API call to org audit log
+- [x] Filter by project-related events
+- [x] Filter by date range
+- [x] Handle permission errors gracefully (skip if no access)
+- [x] Normalize audit events to internal activity format
 
 ### Phase 5: Activity Normalization
 - [ ] Define internal activity data structure
