@@ -17,3 +17,11 @@
 - [x] Implement GraphQL query to resolve project by owner/number
 - [x] Return normalized project metadata (id, title, url, owner)
 - [x] Handle project not found / access denied errors
+
+### Phase 3: Item Fetching (branch: phase3-item-fetching)
+
+- [x] Implement GraphQL query for project items
+- [x] Handle pagination (100 items per page)
+- [x] Filter items by `updatedAt` within date range
+- [x] Extract field values (status, custom fields)
+- [x] Handle linked issue/PR content

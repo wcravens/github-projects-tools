@@ -225,11 +225,11 @@ Complete each phase before moving to the next.
 - [x] Handle project not found / access denied errors
 
 ### Phase 3: Item Fetching
-- [ ] Implement GraphQL query for project items
-- [ ] Handle pagination (100 items per page)
-- [ ] Filter items by `updatedAt` within date range
-- [ ] Extract field values (status, custom fields)
-- [ ] Handle linked issue/PR content
+- [x] Implement GraphQL query for project items
+- [x] Handle pagination (100 items per page)
+- [x] Filter items by `updatedAt` within date range
+- [x] Extract field values (status, custom fields)
+- [x] Handle linked issue/PR content
 
 ### Phase 4: Audit Log Integration
 - [ ] Implement REST API call to org audit log

@@ -118,3 +118,143 @@ export function fetchProject(projectId) {
     type
   };
 }
+
+/**
+ * Fetch project items from GitHub via GraphQL
+ * @param {string} projectId - The project node ID (e.g., PVT_...)
+ * @param {Object} options - { since, until } date filters (ISO strings)
+ * @returns {Array} - Array of project items with field values
+ */
+export function fetchProjectItems(projectId, options = {}) {
+  const { since, until } = options;
+  const items = [];
+  let cursor = null;
+  let hasNextPage = true;
+
+  while (hasNextPage) {
+    const query = `query($projectId: ID!, $cursor: String) {
+      node(id: $projectId) {
+        ... on ProjectV2 {
+          items(first: 100, after: $cursor) {
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+            nodes {
+              id
+              updatedAt
+              content {
+                ... on Issue {
+                  title
+                  number
+                  url
+                  state
+                }
+                ... on PullRequest {
+                  title
+                  number
+                  url
+                  state
+                }
+                ... on DraftIssue {
+                  title
+                }
+              }
+              fieldValues(first: 20) {
+                nodes {
+                  ... on ProjectV2ItemFieldTextValue {
+                    text
+                    field { ... on ProjectV2Field { name } }
+                  }
+                  ... on ProjectV2ItemFieldNumberValue {
+                    number
+                    field { ... on ProjectV2Field { name } }
+                  }
+                  ... on ProjectV2ItemFieldDateValue {
+                    date
+                    field { ... on ProjectV2Field { name } }
+                  }
+                  ... on ProjectV2ItemFieldSingleSelectValue {
+                    name
+                    field { ... on ProjectV2SingleSelectField { name } }
+                  }
+                  ... on ProjectV2ItemFieldIterationValue {
+                    title
+                    field { ... on ProjectV2IterationField { name } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }`;
+
+    const variables = { projectId };
+    if (cursor) {
+      variables.cursor = cursor;
+    }
+
+    const response = graphql(query, variables);
+    const itemsData = response.data?.node?.items;
+
+    if (!itemsData) {
+      break;
+    }
+
+    for (const node of itemsData.nodes) {
+      const updatedAt = new Date(node.updatedAt);
+
+      // Filter by date range
+      if (since && updatedAt < new Date(since)) {
+        continue;
+      }
+      if (until && updatedAt > new Date(until)) {
+        continue;
+      }
+
+      const item = {
+        id: node.id,
+        updatedAt: node.updatedAt,
+        content: node.content,
+        fieldValues: normalizeFieldValues(node.fieldValues?.nodes || [])
+      };
+
+      items.push(item);
+    }
+
+    hasNextPage = itemsData.pageInfo.hasNextPage;
+    cursor = itemsData.pageInfo.endCursor;
+  }
+
+  return items;
+}
+
+/**
+ * Normalize field values from GraphQL response
+ * @param {Array} fieldNodes - Raw field value nodes
+ * @returns {Object} - Object mapping field names to values
+ */
+function normalizeFieldValues(fieldNodes) {
+  const fields = {};
+
+  for (const node of fieldNodes) {
+    if (!node.field?.name) continue;
+
+    const fieldName = node.field.name;
+
+    if ('text' in node) {
+      fields[fieldName] = node.text;
+    } else if ('number' in node) {
+      fields[fieldName] = node.number;
+    } else if ('date' in node) {
+      fields[fieldName] = node.date;
+    } else if ('name' in node) {
+      fields[fieldName] = node.name;
+    } else if ('title' in node) {
+      fields[fieldName] = node.title;
+    }
+  }
+
+  return fields;
+}
