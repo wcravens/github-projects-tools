@@ -204,7 +204,7 @@ gh-project-report/
 ## Dependencies
 
 - `commander` - CLI argument parsing
-- `gh` CLI - GitHub API access (external, must be installed)
+- `gh` CLI - Used only for token retrieval (`gh auth token`); API calls made directly via fetch
 
 ## Development Roadmap
 
@@ -277,3 +277,14 @@ Complete each phase before moving to the next.
 - [x] Improve error messages
 - [x] Test with various project sizes
 - [x] Add --help documentation
+
+### Phase 11: Direct GitHub API Client
+Replace `gh` CLI wrapper with direct HTTP calls to GitHub API to avoid shell escaping issues.
+
+- [x] Create new API client using Node.js fetch/https
+- [x] Implement token retrieval (from `gh auth token` or environment variable)
+- [x] Implement GraphQL endpoint calls with proper headers
+- [x] Implement REST endpoint calls for audit log
+- [x] Update authentication check to validate token
+- [x] Update all existing tests to work with new client
+- [x] Test with real GitHub project

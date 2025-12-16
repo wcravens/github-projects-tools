@@ -79,3 +79,13 @@
 - [x] Improve error messages
 - [x] Test with various project sizes
 - [x] Add --help documentation
+
+### Phase 11: Direct GitHub API Client (branch: phase11-direct-api)
+
+- [x] Create new API client using Node.js fetch/https
+- [x] Implement token retrieval (from `gh auth token` or environment variable)
+- [x] Implement GraphQL endpoint calls with proper headers
+- [x] Implement REST endpoint calls for audit log
+- [x] Update authentication check to validate token
+- [x] Update all existing tests to work with new client
+- [x] Test with real GitHub project
