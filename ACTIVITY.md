@@ -25,3 +25,11 @@
 - [x] Filter items by `updatedAt` within date range
 - [x] Extract field values (status, custom fields)
 - [x] Handle linked issue/PR content
+
+### Phase 4: Audit Log Integration (branch: phase4-audit-log)
+
+- [x] Implement REST API call to org audit log
+- [x] Filter by project-related events
+- [x] Filter by date range
+- [x] Handle permission errors gracefully (skip if no access)
+- [x] Normalize audit events to internal activity format
