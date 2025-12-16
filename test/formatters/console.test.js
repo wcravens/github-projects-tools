@@ -20,8 +20,8 @@ describe('formatConsole', () => {
 
   it('formats report header', () => {
     const output = formatConsole(baseReport);
-    expect(output).toContain('Project: My Project');
-    expect(output).toContain('Activity:');
+    expect(output).toContain('# My Project');
+    expect(output).toContain('**Activity:**');
     expect(output).toContain('2024');
   });
 
@@ -37,10 +37,11 @@ describe('formatConsole', () => {
         {
           type: ActivityType.ITEM_UPDATED,
           timestamp: '2024-12-15T10:00:00Z',
-          actor: 'alice',
+          actor: null,
           item: {
             title: 'Fix bug',
-            number: 42
+            number: 42,
+            url: 'https://github.com/org/repo/issues/42'
           },
           fieldValues: { Status: 'In Progress' }
         }
@@ -48,11 +49,11 @@ describe('formatConsole', () => {
     };
 
     const output = formatConsole(report);
-    expect(output).toContain('ITEM CHANGES');
+    expect(output).toContain('## Item Changes');
     expect(output).toContain('Dec 15');
-    expect(output).toContain('@alice');
-    expect(output).toContain('Status: In Progress');
-    expect(output).toContain('Fix bug (#42)');
+    expect(output).toContain('**Status:** In Progress');
+    expect(output).toContain('Fix bug');
+    expect(output).toContain('(#42)');
   });
 
   it('formats project changes', () => {
@@ -69,7 +70,7 @@ describe('formatConsole', () => {
     };
 
     const output = formatConsole(report);
-    expect(output).toContain('PROJECT CHANGES');
+    expect(output).toContain('## Project Changes');
     expect(output).toContain('Dec 12');
     expect(output).toContain('@admin');
     expect(output).toContain('Field created: "Sprint"');
@@ -157,23 +158,22 @@ describe('formatConsole', () => {
     }
   });
 
-  it('handles missing actor', () => {
+  it('handles missing actor in project changes', () => {
     const report = {
       ...baseReport,
       activity: [
         {
-          type: ActivityType.ITEM_UPDATED,
+          type: ActivityType.FIELD_CREATED,
           timestamp: '2024-12-15T10:00:00Z',
           actor: null,
-          item: { title: 'Item' },
-          fieldValues: { Status: 'Done' }
+          details: { fieldName: 'Priority' }
         }
       ]
     };
 
     const output = formatConsole(report);
-    expect(output).toContain('Status: Done');
-    expect(output).not.toContain('@null');
+    expect(output).toContain('Field created: "Priority"');
+    expect(output).not.toContain('by @');
   });
 
   it('handles item without number', () => {
