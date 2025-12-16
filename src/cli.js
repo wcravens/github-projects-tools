@@ -1,4 +1,5 @@
 import { program } from 'commander';
+import { isAuthenticated } from './github/client.js';
 
 export function run() {
   program
@@ -14,6 +15,12 @@ export function run() {
     .option('--until <date>', 'End date (YYYY-MM-DD)')
     .option('--full', 'Include comments, assignments, and label changes')
     .action((url, options) => {
+      if (!isAuthenticated()) {
+        console.error('Error: Not authenticated with GitHub CLI.');
+        console.error('Run `gh auth login` first.');
+        process.exit(1);
+      }
+
       console.log('gh-project-report');
       console.log('URL:', url);
       console.log('Options:', options);
