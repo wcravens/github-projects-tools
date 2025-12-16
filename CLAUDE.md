@@ -17,9 +17,9 @@ this repository.
 
 ## Important to do at the start of a new session
 <important-at-start-of-new-session>
-You MUST read the following files:
 
-You MUST check `docs/plans` for active plans.
+You MUST read `docs/plans/**/*` and identify unfinished tasks. 
+You MUST identify the current branch with `git status`.
 You MUST review recent git history with `git log`.
 
 </important-at-start-of-new-session>
