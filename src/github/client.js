@@ -11,8 +11,9 @@ export function graphql(query, variables = {}) {
 
   for (const [key, value] of Object.entries(variables)) {
     // Use -F for numbers/booleans (type inference), -f for strings
+    // Variables are passed directly, not as variables[key]
     const flag = typeof value === 'string' ? '-f' : '-F';
-    args.push(flag, `variables[${key}]=${value}`);
+    args.push(flag, `${key}=${value}`);
   }
 
   const result = spawnSync('gh', args, {
