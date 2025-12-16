@@ -281,10 +281,10 @@ Complete each phase before moving to the next.
 ### Phase 11: Direct GitHub API Client
 Replace `gh` CLI wrapper with direct HTTP calls to GitHub API to avoid shell escaping issues.
 
-- [ ] Create new API client using Node.js fetch/https
-- [ ] Implement token retrieval (from `gh auth token` or environment variable)
-- [ ] Implement GraphQL endpoint calls with proper headers
-- [ ] Implement REST endpoint calls for audit log
-- [ ] Update authentication check to validate token
-- [ ] Update all existing tests to work with new client
-- [ ] Test with real GitHub project
+- [x] Create new API client using Node.js fetch/https
+- [x] Implement token retrieval (from `gh auth token` or environment variable)
+- [x] Implement GraphQL endpoint calls with proper headers
+- [x] Implement REST endpoint calls for audit log
+- [x] Update authentication check to validate token
+- [x] Update all existing tests to work with new client
+- [x] Test with real GitHub project
