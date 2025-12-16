@@ -154,8 +154,8 @@ export function formatConsole(report) {
     lines.push('');
     for (const activity of itemChanges) {
       lines.push(formatItemChange(activity));
+      lines.push('');
     }
-    lines.push('');
   }
 
   // Project changes section
