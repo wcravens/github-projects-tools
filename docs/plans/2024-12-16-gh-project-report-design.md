@@ -220,9 +220,9 @@ Complete each phase before moving to the next.
 ### Phase 2: Project Resolution
 - [x] Parse project URL format (org/user projects)
 - [x] Parse owner + project number format
-- [ ] Implement GraphQL query to resolve project by owner/number
-- [ ] Return normalized project metadata (id, title, url, owner)
-- [ ] Handle project not found / access denied errors
+- [x] Implement GraphQL query to resolve project by owner/number
+- [x] Return normalized project metadata (id, title, url, owner)
+- [x] Handle project not found / access denied errors
 
 ### Phase 3: Item Fetching
 - [ ] Implement GraphQL query for project items

@@ -1,3 +1,5 @@
+import { graphql } from './client.js';
+
 /**
  * Parse a GitHub Project URL
  * Supports:
@@ -66,4 +68,53 @@ export function parseProjectOptions(options) {
   }
 
   return null;
+}
+
+/**
+ * Fetch project metadata from GitHub via GraphQL
+ * @param {Object} projectId - { type: 'org'|'user', owner: string, number: number }
+ * @returns {Object} - Project metadata { id, title, url, owner, number, type }
+ * @throws {Error} - If project not found or access denied
+ */
+export function fetchProject(projectId) {
+  const { type, owner, number } = projectId;
+
+  const query = type === 'org'
+    ? `query($owner: String!, $number: Int!) {
+        organization(login: $owner) {
+          projectV2(number: $number) {
+            id
+            title
+            url
+          }
+        }
+      }`
+    : `query($owner: String!, $number: Int!) {
+        user(login: $owner) {
+          projectV2(number: $number) {
+            id
+            title
+            url
+          }
+        }
+      }`;
+
+  const response = graphql(query, { owner, number: String(number) });
+
+  const projectData = type === 'org'
+    ? response.data?.organization?.projectV2
+    : response.data?.user?.projectV2;
+
+  if (!projectData) {
+    throw new Error(`Project not found or you don't have access`);
+  }
+
+  return {
+    id: projectData.id,
+    title: projectData.title,
+    url: projectData.url,
+    owner,
+    number,
+    type
+  };
 }
