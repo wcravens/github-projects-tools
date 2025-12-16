@@ -28,15 +28,6 @@ function formatDateRange(since, until) {
 }
 
 /**
- * Format an actor name for display
- * @param {string|null} actor - Actor username
- * @returns {string} - Formatted actor
- */
-function formatActor(actor) {
-  return actor ? `@${actor}` : '';
-}
-
-/**
  * Check if activity is an item change
  * @param {Object} activity - Activity event
  * @returns {boolean}
@@ -55,38 +46,38 @@ function isProjectChange(activity) {
 }
 
 /**
- * Format an item change activity
+ * Format an item change activity as Markdown
  * @param {Object} activity - Activity event
  * @returns {string} - Formatted output
  */
 function formatItemChange(activity) {
   const date = formatDate(activity.timestamp);
-  const actor = formatActor(activity.actor);
   const title = activity.item?.title || 'Unknown item';
-  const number = activity.item?.number ? `(#${activity.item.number})` : '';
+  const number = activity.item?.number ? `#${activity.item.number}` : '';
+  const url = activity.item?.url;
   const assignees = activity.item?.assignees || [];
 
   const fields = Object.entries(activity.fieldValues || {})
-    .map(([name, value]) => `${name}: ${value}`)
+    .map(([name, value]) => `**${name}:** ${value}`)
     .join(', ') || 'Updated';
 
-  const actorPart = actor ? `${actor.padEnd(12)}` : '            ';
+  const titlePart = url ? `[${title}](${url})` : title;
+  const numberPart = number ? ` (${number})` : '';
   const assigneePart = assignees.length > 0
-    ? `\n${''.padEnd(20)}Assignees: ${assignees.map(a => `@${a}`).join(', ')}`
+    ? `\n  - Assignees: ${assignees.map(a => `@${a}`).join(', ')}`
     : '';
 
-  return `${date.padEnd(8)}${actorPart}${fields}\n${''.padEnd(20)}${title} ${number}${assigneePart}`;
+  return `- **${date}** - ${titlePart}${numberPart}\n  - ${fields}${assigneePart}`;
 }
 
 /**
- * Format a project change activity (from audit log)
+ * Format a project change activity as Markdown
  * @param {Object} activity - Activity event
  * @returns {string} - Formatted output
  */
 function formatProjectChange(activity) {
   const date = formatDate(activity.timestamp);
-  const actor = formatActor(activity.actor);
-  const actorPart = actor ? `${actor.padEnd(12)}` : '            ';
+  const actor = activity.actor ? `@${activity.actor}` : '';
 
   let description;
   switch (activity.type) {
@@ -130,20 +121,22 @@ function formatProjectChange(activity) {
       description = activity.type;
   }
 
-  return `${date.padEnd(8)}${actorPart}${description}`;
+  const actorPart = actor ? ` by ${actor}` : '';
+  return `- **${date}** - ${description}${actorPart}`;
 }
 
 /**
- * Format the activity report for console output
+ * Format the activity report for console output (Markdown)
  * @param {Object} report - Activity report from buildActivityReport
- * @returns {string} - Formatted console output
+ * @returns {string} - Formatted Markdown output
  */
 export function formatConsole(report) {
   const lines = [];
 
   // Header
-  lines.push(`Project: ${report.project.title}`);
-  lines.push(`Activity: ${formatDateRange(report.queryRange.since, report.queryRange.until)}`);
+  lines.push(`# ${report.project.title}`);
+  lines.push('');
+  lines.push(`**Activity:** ${formatDateRange(report.queryRange.since, report.queryRange.until)}`);
   lines.push('');
 
   const itemChanges = report.activity.filter(isItemChange);
@@ -151,27 +144,24 @@ export function formatConsole(report) {
 
   // Handle empty results
   if (itemChanges.length === 0 && projectChanges.length === 0) {
-    lines.push('No activity found in the specified date range.');
+    lines.push('*No activity found in the specified date range.*');
     return lines.join('\n');
   }
 
   // Item changes section
   if (itemChanges.length > 0) {
-    lines.push('ITEM CHANGES');
-    lines.push('─'.repeat(40));
+    lines.push('## Item Changes');
+    lines.push('');
     for (const activity of itemChanges) {
       lines.push(formatItemChange(activity));
-      lines.push('');
     }
+    lines.push('');
   }
 
   // Project changes section
   if (projectChanges.length > 0) {
-    if (itemChanges.length > 0) {
-      lines.push('');
-    }
-    lines.push('PROJECT CHANGES (from audit log)');
-    lines.push('─'.repeat(40));
+    lines.push('## Project Changes');
+    lines.push('');
     for (const activity of projectChanges) {
       lines.push(formatProjectChange(activity));
     }
@@ -179,6 +169,7 @@ export function formatConsole(report) {
   }
 
   // Summary
+  lines.push('---');
   const itemCount = itemChanges.length;
   const projectCount = projectChanges.length;
   const parts = [];
@@ -188,7 +179,7 @@ export function formatConsole(report) {
   if (projectCount > 0) {
     parts.push(`${projectCount} project change${projectCount !== 1 ? 's' : ''}`);
   }
-  lines.push(parts.join(', '));
+  lines.push(`*${parts.join(', ')}*`);
 
   return lines.join('\n');
 }
