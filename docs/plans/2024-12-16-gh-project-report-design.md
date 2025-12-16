@@ -218,7 +218,7 @@ Complete each phase before moving to the next.
 - [x] Add authentication check (`gh auth status`)
 
 ### Phase 2: Project Resolution
-- [ ] Parse project URL format (org/user projects)
+- [x] Parse project URL format (org/user projects)
 - [ ] Parse owner + project number format
 - [ ] Implement GraphQL query to resolve project by owner/number
 - [ ] Return normalized project metadata (id, title, url, owner)
