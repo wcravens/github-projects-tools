@@ -288,3 +288,15 @@ Replace `gh` CLI wrapper with direct HTTP calls to GitHub API to avoid shell esc
 - [x] Update authentication check to validate token
 - [x] Update all existing tests to work with new client
 - [x] Test with real GitHub project
+
+### Phase 12: Assignee Information
+Add assignee information to report log entries for issues, pull requests, and draft items.
+
+- [ ] Update GraphQL query to fetch assignees for Issues, PRs, and DraftIssues
+- [ ] Add assignees to normalized item data structure
+- [ ] Update activity normalizer to include assignees in activity events
+- [ ] Update console formatter to display assignees
+- [ ] Update HTML formatter to display assignees
+- [ ] Update JSON output to include assignees
+- [ ] Add tests for assignee handling
+- [ ] Test with real project containing assigned items
