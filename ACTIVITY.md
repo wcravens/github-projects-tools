@@ -89,3 +89,14 @@
 - [x] Update authentication check to validate token
 - [x] Update all existing tests to work with new client
 - [x] Test with real GitHub project
+
+### Phase 12: Assignee Information (branch: phase12-assignee-info)
+
+- [x] Update GraphQL query to fetch assignees for Issues, PRs, and DraftIssues
+- [x] Add assignees to normalized item data structure
+- [x] Update activity normalizer to include assignees in activity events
+- [x] Update console formatter to display assignees
+- [x] Update HTML formatter to display assignees
+- [x] Update JSON output to include assignees
+- [x] Add tests for assignee handling
+- [x] Test with real project containing assigned items

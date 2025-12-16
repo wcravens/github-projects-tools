@@ -143,6 +143,7 @@ function getStyles() {
     .activity .item-title a { color: #0969da; text-decoration: none; }
     .activity .item-title a:hover { text-decoration: underline; }
     .activity .field-values { color: #57606a; font-size: 13px; margin-top: 4px; }
+    .activity .assignees { color: #0969da; font-size: 13px; margin-top: 4px; }
     .empty { padding: 40px; text-align: center; color: #57606a; }
     .summary {
       text-align: center;
@@ -211,9 +212,13 @@ export function formatHtml(report) {
         const number = activity.item?.number ? `#${activity.item.number}` : '';
         const url = activity.item?.url;
         const actor = activity.actor ? `@${escapeHtml(activity.actor)}` : '';
+        const assignees = activity.item?.assignees || [];
         const fields = Object.entries(activity.fieldValues || {})
           .map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(String(v))}`)
           .join(', ') || 'Updated';
+        const assigneeHtml = assignees.length > 0
+          ? `<div class="assignees">Assignees: ${assignees.map(a => `@${escapeHtml(a)}`).join(', ')}</div>`
+          : '';
 
         html += `      <div class="activity">
         <span class="timestamp">${formatDate(activity.timestamp)}</span>
@@ -221,6 +226,7 @@ export function formatHtml(report) {
         <div class="details">
           <div class="item-title">${url ? `<a href="${escapeHtml(url)}" target="_blank">${title} ${number}</a>` : `${title} ${number}`}</div>
           <div class="field-values">${fields}</div>
+          ${assigneeHtml}
         </div>
       </div>
 `;

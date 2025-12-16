@@ -187,7 +187,8 @@ describe('fetchProjectItems', () => {
                   title: 'Fix bug',
                   number: 42,
                   url: 'https://github.com/myorg/repo/issues/42',
-                  state: 'OPEN'
+                  state: 'OPEN',
+                  assignees: { nodes: [{ login: 'alice' }] }
                 },
                 fieldValues: {
                   nodes: [
@@ -213,7 +214,8 @@ describe('fetchProjectItems', () => {
         title: 'Fix bug',
         number: 42,
         url: 'https://github.com/myorg/repo/issues/42',
-        state: 'OPEN'
+        state: 'OPEN',
+        assignees: ['alice']
       },
       fieldValues: { Status: 'In Progress' }
     });
