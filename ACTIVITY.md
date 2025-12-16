@@ -9,3 +9,11 @@
 - [x] Create CLI entry point with commander
 - [x] Implement `gh` CLI wrapper (client.js)
 - [x] Add authentication check (`gh auth status`)
+
+### Phase 2: Project Resolution (branch: phase2-project-resolution)
+
+- [x] Parse project URL format (org/user projects)
+- [x] Parse owner + project number format
+- [x] Implement GraphQL query to resolve project by owner/number
+- [x] Return normalized project metadata (id, title, url, owner)
+- [x] Handle project not found / access denied errors
