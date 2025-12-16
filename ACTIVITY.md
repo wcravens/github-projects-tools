@@ -71,3 +71,11 @@
 - [x] Extract assignment changes from timeline
 - [x] Extract label changes from timeline
 - [x] Integrate into activity stream
+
+### Phase 10: Polish & Edge Cases (branch: phase10-polish)
+
+- [x] Add --limit flag for large projects
+- [x] Add progress indicator for long operations
+- [x] Improve error messages
+- [x] Test with various project sizes
+- [x] Add --help documentation

@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execSync, spawnSync } from 'child_process';
 
 /**
  * Execute a GraphQL query via the gh CLI
@@ -7,19 +7,29 @@ import { execSync } from 'child_process';
  * @returns {Object} - Parsed JSON response
  */
 export function graphql(query, variables = {}) {
-  const args = ['gh', 'api', 'graphql'];
-  args.push('-f', `query=${query}`);
+  const args = ['api', 'graphql', '-f', `query=${query}`];
 
   for (const [key, value] of Object.entries(variables)) {
-    args.push('-f', `variables[${key}]=${value}`);
+    // Use -F for numbers/booleans (type inference), -f for strings
+    // Variables are passed directly, not as variables[key]
+    const flag = typeof value === 'string' ? '-f' : '-F';
+    args.push(flag, `${key}=${value}`);
   }
 
-  const result = execSync(args.join(' '), {
+  const result = spawnSync('gh', args, {
     encoding: 'utf8',
     stdio: ['pipe', 'pipe', 'pipe']
   });
 
-  return JSON.parse(result);
+  if (result.error) {
+    throw result.error;
+  }
+
+  if (result.status !== 0) {
+    throw new Error(result.stderr || `gh command failed with status ${result.status}`);
+  }
+
+  return JSON.parse(result.stdout);
 }
 
 /**
@@ -29,7 +39,7 @@ export function graphql(query, variables = {}) {
  * @returns {Object} - Parsed JSON response
  */
 export function rest(endpoint, options = {}) {
-  const args = ['gh', 'api', endpoint];
+  const args = ['api', endpoint];
 
   if (options.method) {
     args.push('-X', options.method);
@@ -41,12 +51,20 @@ export function rest(endpoint, options = {}) {
     }
   }
 
-  const result = execSync(args.join(' '), {
+  const result = spawnSync('gh', args, {
     encoding: 'utf8',
     stdio: ['pipe', 'pipe', 'pipe']
   });
 
-  return JSON.parse(result);
+  if (result.error) {
+    throw result.error;
+  }
+
+  if (result.status !== 0) {
+    throw new Error(result.stderr || `gh command failed with status ${result.status}`);
+  }
+
+  return JSON.parse(result.stdout);
 }
 
 /**
