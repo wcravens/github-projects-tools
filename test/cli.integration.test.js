@@ -28,8 +28,31 @@ describe('CLI integration', () => {
   });
 
   it('accepts --format option', () => {
-    const output = execSync(`node ${CLI_PATH} --format json`, { encoding: 'utf8' });
+    const output = execSync(`node ${CLI_PATH} https://github.com/orgs/test/projects/1 --format json`, { encoding: 'utf8' });
     expect(output).toContain('json');
+  });
+
+  it('accepts --limit option', () => {
+    const output = execSync(`node ${CLI_PATH} https://github.com/orgs/test/projects/1 --limit 50`, { encoding: 'utf8' });
+    expect(output).toContain('50');
+  });
+
+  it('shows error for missing project identifier', () => {
+    try {
+      execSync(`node ${CLI_PATH}`, { encoding: 'utf8', stdio: 'pipe' });
+      expect.fail('Should have thrown');
+    } catch (error) {
+      expect(error.stderr).toContain('Please provide a project URL');
+    }
+  });
+
+  it('shows error for invalid format', () => {
+    try {
+      execSync(`node ${CLI_PATH} https://github.com/orgs/test/projects/1 --format invalid`, { encoding: 'utf8', stdio: 'pipe' });
+      expect.fail('Should have thrown');
+    } catch (error) {
+      expect(error.stderr).toContain('Invalid format');
+    }
   });
 
   it('accepts --org and --project options', () => {

@@ -272,8 +272,8 @@ Complete each phase before moving to the next.
 - [x] Integrate into activity stream
 
 ### Phase 10: Polish & Edge Cases
-- [ ] Add --limit flag for large projects
-- [ ] Add progress indicator for long operations
-- [ ] Improve error messages
-- [ ] Test with various project sizes
-- [ ] Add --help documentation
+- [x] Add --limit flag for large projects
+- [x] Add progress indicator for long operations
+- [x] Improve error messages
+- [x] Test with various project sizes
+- [x] Add --help documentation
