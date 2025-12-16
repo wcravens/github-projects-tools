@@ -41,3 +41,11 @@
 - [x] Transform audit log into activity events
 - [x] Merge and sort all activity by timestamp
 - [x] Deduplicate overlapping events
+
+### Phase 6: Console Formatter (branch: phase6-console-formatter)
+
+- [x] Implement console output formatter
+- [x] Group activities by type (items vs project changes)
+- [x] Format timestamps and actor names
+- [x] Show summary counts
+- [x] Handle empty results gracefully
