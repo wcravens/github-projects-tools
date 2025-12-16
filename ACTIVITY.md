@@ -55,3 +55,11 @@
 - [x] Implement JSON output formatter
 - [x] Output complete internal data structure
 - [x] Ensure valid JSON output to stdout
+
+### Phase 8: HTML Formatter (branch: phase8-html-formatter)
+
+- [x] Create HTML template structure
+- [x] Implement inline CSS styling
+- [x] Add collapsible sections for activity types
+- [x] Generate clickable links to GitHub
+- [x] Test standalone file rendering
