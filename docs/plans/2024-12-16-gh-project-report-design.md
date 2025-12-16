@@ -218,11 +218,11 @@ Complete each phase before moving to the next.
 - [x] Add authentication check (`gh auth status`)
 
 ### Phase 2: Project Resolution
-- [ ] Parse project URL format (org/user projects)
-- [ ] Parse owner + project number format
-- [ ] Implement GraphQL query to resolve project by owner/number
-- [ ] Return normalized project metadata (id, title, url, owner)
-- [ ] Handle project not found / access denied errors
+- [x] Parse project URL format (org/user projects)
+- [x] Parse owner + project number format
+- [x] Implement GraphQL query to resolve project by owner/number
+- [x] Return normalized project metadata (id, title, url, owner)
+- [x] Handle project not found / access denied errors
 
 ### Phase 3: Item Fetching
 - [ ] Implement GraphQL query for project items
