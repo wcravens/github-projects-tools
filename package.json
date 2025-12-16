@@ -7,12 +7,15 @@
     "gh-project-report": "./bin/gh-project-report.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "commander": "^14.0.2"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.16"
   }
 }
