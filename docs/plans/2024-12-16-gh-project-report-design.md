@@ -246,11 +246,11 @@ Complete each phase before moving to the next.
 - [x] Deduplicate overlapping events
 
 ### Phase 6: Console Formatter
-- [ ] Implement console output formatter
-- [ ] Group activities by type (items vs project changes)
-- [ ] Format timestamps and actor names
-- [ ] Show summary counts
-- [ ] Handle empty results gracefully
+- [x] Implement console output formatter
+- [x] Group activities by type (items vs project changes)
+- [x] Format timestamps and actor names
+- [x] Show summary counts
+- [x] Handle empty results gracefully
 
 ### Phase 7: JSON Formatter
 - [ ] Implement JSON output formatter
