@@ -33,3 +33,37 @@ export function parseProjectUrl(url) {
 
   return null;
 }
+
+/**
+ * Parse project identifier from CLI options
+ * @param {Object} options - CLI options { org, user, project }
+ * @returns {Object|null} - { type: 'org'|'user', owner: string, number: number } or null if invalid
+ */
+export function parseProjectOptions(options) {
+  if (!options) return null;
+
+  const { org, user, project } = options;
+
+  if (!project) return null;
+
+  const projectNumber = parseInt(project, 10);
+  if (isNaN(projectNumber)) return null;
+
+  if (org) {
+    return {
+      type: 'org',
+      owner: org,
+      number: projectNumber
+    };
+  }
+
+  if (user) {
+    return {
+      type: 'user',
+      owner: user,
+      number: projectNumber
+    };
+  }
+
+  return null;
+}
