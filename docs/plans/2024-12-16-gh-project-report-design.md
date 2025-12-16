@@ -292,11 +292,11 @@ Replace `gh` CLI wrapper with direct HTTP calls to GitHub API to avoid shell esc
 ### Phase 12: Assignee Information
 Add assignee information to report log entries for issues, pull requests, and draft items.
 
-- [ ] Update GraphQL query to fetch assignees for Issues, PRs, and DraftIssues
-- [ ] Add assignees to normalized item data structure
-- [ ] Update activity normalizer to include assignees in activity events
-- [ ] Update console formatter to display assignees
-- [ ] Update HTML formatter to display assignees
-- [ ] Update JSON output to include assignees
-- [ ] Add tests for assignee handling
-- [ ] Test with real project containing assigned items
+- [x] Update GraphQL query to fetch assignees for Issues, PRs, and DraftIssues
+- [x] Add assignees to normalized item data structure
+- [x] Update activity normalizer to include assignees in activity events
+- [x] Update console formatter to display assignees
+- [x] Update HTML formatter to display assignees
+- [x] Update JSON output to include assignees
+- [x] Add tests for assignee handling
+- [x] Test with real project containing assigned items

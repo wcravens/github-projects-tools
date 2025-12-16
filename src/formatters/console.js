@@ -64,14 +64,18 @@ function formatItemChange(activity) {
   const actor = formatActor(activity.actor);
   const title = activity.item?.title || 'Unknown item';
   const number = activity.item?.number ? `(#${activity.item.number})` : '';
+  const assignees = activity.item?.assignees || [];
 
   const fields = Object.entries(activity.fieldValues || {})
     .map(([name, value]) => `${name}: ${value}`)
     .join(', ') || 'Updated';
 
   const actorPart = actor ? `${actor.padEnd(12)}` : '            ';
+  const assigneePart = assignees.length > 0
+    ? `\n${''.padEnd(20)}Assignees: ${assignees.map(a => `@${a}`).join(', ')}`
+    : '';
 
-  return `${date.padEnd(8)}${actorPart}${fields}\n${''.padEnd(20)}${title} ${number}`;
+  return `${date.padEnd(8)}${actorPart}${fields}\n${''.padEnd(20)}${title} ${number}${assigneePart}`;
 }
 
 /**

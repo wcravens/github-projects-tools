@@ -31,7 +31,8 @@ export function transformItemsToActivities(items) {
       title: item.content?.title,
       number: item.content?.number,
       url: item.content?.url,
-      state: item.content?.state
+      state: item.content?.state,
+      assignees: item.content?.assignees || []
     },
     fieldValues: item.fieldValues,
     actor: null // Item updates don't include actor info from the API

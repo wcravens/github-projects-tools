@@ -149,15 +149,24 @@ export function fetchProjectItems(projectId, options = {}) {
                   number
                   url
                   state
+                  assignees(first: 10) {
+                    nodes { login }
+                  }
                 }
                 ... on PullRequest {
                   title
                   number
                   url
                   state
+                  assignees(first: 10) {
+                    nodes { login }
+                  }
                 }
                 ... on DraftIssue {
                   title
+                  assignees(first: 10) {
+                    nodes { login }
+                  }
                 }
               }
               fieldValues(first: 20) {
@@ -216,7 +225,10 @@ export function fetchProjectItems(projectId, options = {}) {
       const item = {
         id: node.id,
         updatedAt: node.updatedAt,
-        content: node.content,
+        content: {
+          ...node.content,
+          assignees: node.content?.assignees?.nodes?.map(a => a.login) || []
+        },
         fieldValues: normalizeFieldValues(node.fieldValues?.nodes || [])
       };
 

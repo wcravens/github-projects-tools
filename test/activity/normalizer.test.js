@@ -26,7 +26,8 @@ describe('transformItemsToActivities', () => {
           title: 'Fix bug',
           number: 42,
           url: 'https://github.com/org/repo/issues/42',
-          state: 'OPEN'
+          state: 'OPEN',
+          assignees: ['alice', 'bob']
         },
         fieldValues: { Status: 'In Progress' }
       }
@@ -42,7 +43,8 @@ describe('transformItemsToActivities', () => {
         title: 'Fix bug',
         number: 42,
         url: 'https://github.com/org/repo/issues/42',
-        state: 'OPEN'
+        state: 'OPEN',
+        assignees: ['alice', 'bob']
       },
       fieldValues: { Status: 'In Progress' },
       actor: null
