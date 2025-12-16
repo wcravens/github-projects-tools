@@ -10,7 +10,9 @@ export function graphql(query, variables = {}) {
   const args = ['api', 'graphql', '-f', `query=${query}`];
 
   for (const [key, value] of Object.entries(variables)) {
-    args.push('-f', `variables[${key}]=${value}`);
+    // Use -F for numbers/booleans (type inference), -f for strings
+    const flag = typeof value === 'string' ? '-f' : '-F';
+    args.push(flag, `variables[${key}]=${value}`);
   }
 
   const result = spawnSync('gh', args, {

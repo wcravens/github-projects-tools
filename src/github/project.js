@@ -99,7 +99,7 @@ export function fetchProject(projectId) {
         }
       }`;
 
-  const response = graphql(query, { owner, number: String(number) });
+  const response = graphql(query, { owner, number });
 
   const projectData = type === 'org'
     ? response.data?.organization?.projectV2
