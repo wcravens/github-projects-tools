@@ -239,11 +239,11 @@ Complete each phase before moving to the next.
 - [x] Normalize audit events to internal activity format
 
 ### Phase 5: Activity Normalization
-- [ ] Define internal activity data structure
-- [ ] Transform item data into activity events
-- [ ] Transform audit log into activity events
-- [ ] Merge and sort all activity by timestamp
-- [ ] Deduplicate overlapping events
+- [x] Define internal activity data structure
+- [x] Transform item data into activity events
+- [x] Transform audit log into activity events
+- [x] Merge and sort all activity by timestamp
+- [x] Deduplicate overlapping events
 
 ### Phase 6: Console Formatter
 - [ ] Implement console output formatter

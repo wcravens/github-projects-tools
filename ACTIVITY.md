@@ -33,3 +33,11 @@
 - [x] Filter by date range
 - [x] Handle permission errors gracefully (skip if no access)
 - [x] Normalize audit events to internal activity format
+
+### Phase 5: Activity Normalization (branch: phase5-activity-normalization)
+
+- [x] Define internal activity data structure
+- [x] Transform item data into activity events
+- [x] Transform audit log into activity events
+- [x] Merge and sort all activity by timestamp
+- [x] Deduplicate overlapping events
