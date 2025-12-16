@@ -1,0 +1,21 @@
+{
+  "name": "gh-project-report",
+  "version": "1.0.0",
+  "description": "CLI tool to query GitHub Projects (v2) and generate reports of recent activity",
+  "type": "module",
+  "bin": {
+    "gh-project-report": "./bin/gh-project-report.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^14.0.2"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.16"
+  }
+}
