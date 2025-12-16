@@ -265,11 +265,11 @@ Complete each phase before moving to the next.
 - [x] Test standalone file rendering
 
 ### Phase 9: Full Mode (--full)
-- [ ] Implement timeline event fetching for linked issues/PRs
-- [ ] Extract comments from timeline
-- [ ] Extract assignment changes from timeline
-- [ ] Extract label changes from timeline
-- [ ] Integrate into activity stream
+- [x] Implement timeline event fetching for linked issues/PRs
+- [x] Extract comments from timeline
+- [x] Extract assignment changes from timeline
+- [x] Extract label changes from timeline
+- [x] Integrate into activity stream
 
 ### Phase 10: Polish & Edge Cases
 - [ ] Add --limit flag for large projects

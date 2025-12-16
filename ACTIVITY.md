@@ -63,3 +63,11 @@
 - [x] Add collapsible sections for activity types
 - [x] Generate clickable links to GitHub
 - [x] Test standalone file rendering
+
+### Phase 9: Full Mode (branch: phase9-full-mode)
+
+- [x] Implement timeline event fetching for linked issues/PRs
+- [x] Extract comments from timeline
+- [x] Extract assignment changes from timeline
+- [x] Extract label changes from timeline
+- [x] Integrate into activity stream
