@@ -49,3 +49,9 @@
 - [x] Format timestamps and actor names
 - [x] Show summary counts
 - [x] Handle empty results gracefully
+
+### Phase 7: JSON Formatter (branch: phase7-json-formatter)
+
+- [x] Implement JSON output formatter
+- [x] Output complete internal data structure
+- [x] Ensure valid JSON output to stdout

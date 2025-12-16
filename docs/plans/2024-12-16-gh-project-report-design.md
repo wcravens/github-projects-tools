@@ -253,9 +253,9 @@ Complete each phase before moving to the next.
 - [x] Handle empty results gracefully
 
 ### Phase 7: JSON Formatter
-- [ ] Implement JSON output formatter
-- [ ] Output complete internal data structure
-- [ ] Ensure valid JSON output to stdout
+- [x] Implement JSON output formatter
+- [x] Output complete internal data structure
+- [x] Ensure valid JSON output to stdout
 
 ### Phase 8: HTML Formatter
 - [ ] Create HTML template structure
