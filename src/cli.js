@@ -1,5 +1,18 @@
 import { program } from 'commander';
 import { isAuthenticated } from './github/client.js';
+import { parseProjectUrl, parseProjectOptions, fetchProject, fetchProjectItems } from './github/project.js';
+import { fetchAuditLog } from './github/audit.js';
+import { fetchAllTimelines } from './github/timeline.js';
+import {
+  transformItemsToActivities,
+  transformAuditToActivities,
+  mergeActivities,
+  deduplicateActivities,
+  buildActivityReport
+} from './activity/normalizer.js';
+import { formatConsole } from './formatters/console.js';
+import { formatJson } from './formatters/json.js';
+import { formatHtml } from './formatters/html.js';
 
 export function run() {
   program
@@ -39,9 +52,73 @@ export function run() {
         process.exit(1);
       }
 
-      console.log('gh-project-report');
-      console.log('URL:', url);
-      console.log('Options:', options);
+      // Parse project identifier
+      let projectId = url ? parseProjectUrl(url) : parseProjectOptions(options);
+      if (!projectId) {
+        console.error('Error: Invalid project URL or options.');
+        console.error('Expected URL format: https://github.com/orgs/{org}/projects/{number}');
+        console.error('                  or: https://github.com/users/{user}/projects/{number}');
+        process.exit(1);
+      }
+
+      // Compute date range
+      const now = new Date();
+      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      const since = options.since ? new Date(options.since).toISOString() : sevenDaysAgo.toISOString();
+      const until = options.until ? new Date(options.until + 'T23:59:59').toISOString() : now.toISOString();
+      const dateRange = { since, until };
+
+      try {
+        // Fetch project metadata
+        const project = fetchProject(projectId);
+
+        // Fetch project items
+        let items = fetchProjectItems(project.id, dateRange);
+
+        // Apply limit if specified
+        if (options.limit && items.length > options.limit) {
+          items = items.slice(0, options.limit);
+        }
+
+        // Fetch audit log for org projects
+        let auditEvents = [];
+        if (projectId.type === 'org') {
+          auditEvents = fetchAuditLog(projectId.owner, dateRange);
+        }
+
+        // Transform to activities
+        let itemActivities = transformItemsToActivities(items);
+        let auditActivities = transformAuditToActivities(auditEvents);
+
+        // Fetch timeline events for --full mode
+        if (options.full) {
+          const timelineEvents = fetchAllTimelines(items, dateRange);
+          itemActivities = [...itemActivities, ...timelineEvents];
+        }
+
+        // Merge, deduplicate, and build report
+        const merged = mergeActivities(itemActivities, auditActivities);
+        const activities = deduplicateActivities(merged);
+        const report = buildActivityReport(project, dateRange, activities);
+
+        // Format and output
+        let output;
+        switch (options.format) {
+          case 'json':
+            output = formatJson(report);
+            break;
+          case 'html':
+            output = formatHtml(report);
+            break;
+          default:
+            output = formatConsole(report);
+        }
+
+        console.log(output);
+      } catch (error) {
+        console.error(`Error: ${error.message}`);
+        process.exit(1);
+      }
     });
 
   program.parse();
