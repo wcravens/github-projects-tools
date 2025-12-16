@@ -258,11 +258,11 @@ Complete each phase before moving to the next.
 - [x] Ensure valid JSON output to stdout
 
 ### Phase 8: HTML Formatter
-- [ ] Create HTML template structure
-- [ ] Implement inline CSS styling
-- [ ] Add collapsible sections for activity types
-- [ ] Generate clickable links to GitHub
-- [ ] Test standalone file rendering
+- [x] Create HTML template structure
+- [x] Implement inline CSS styling
+- [x] Add collapsible sections for activity types
+- [x] Generate clickable links to GitHub
+- [x] Test standalone file rendering
 
 ### Phase 9: Full Mode (--full)
 - [ ] Implement timeline event fetching for linked issues/PRs
